@@ -1,3 +1,11 @@
+---
+title: DR Screening
+emoji: 👁️
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Explainable AI for Diabetic Retinopathy Screening (SIH26038)
 
 Upload a retinal fundus photo and get:
