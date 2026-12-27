@@ -1,5 +1,4 @@
 import numpy as np
-from sklearn.metrics import cohen_kappa_score, recall_score
 
 
 def to_grades(preds, thresholds=(0.5, 1.5, 2.5, 3.5)):
@@ -9,11 +8,13 @@ def to_grades(preds, thresholds=(0.5, 1.5, 2.5, 3.5)):
 
 def qwk(y_true, y_pred):
     """Quadratic weighted kappa: 1.0 is perfect, 0 is chance level."""
+    from sklearn.metrics import cohen_kappa_score
     return cohen_kappa_score(y_true, y_pred, weights="quadratic")
 
 
 def per_class_recall(y_true, y_pred):
     """Recall for each grade 0-4 (how many true cases of that grade we caught)."""
+    from sklearn.metrics import recall_score
     return recall_score(y_true, y_pred, labels=[0, 1, 2, 3, 4],
                         average=None, zero_division=0)
 
