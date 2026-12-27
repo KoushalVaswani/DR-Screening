@@ -1,6 +1,5 @@
 import cv2
 import numpy as np
-import pandas as pd
 from pathlib import Path
 
 
@@ -49,6 +48,7 @@ if __name__ == "__main__":
     OUT = Path("outputs")
     OUT.mkdir(exist_ok=True)
 
+    import pandas as pd
     df = pd.read_csv(RAW / "train.csv")
     fig, axes = plt.subplots(2, 5, figsize=(18, 7))
     for grade in range(5):
