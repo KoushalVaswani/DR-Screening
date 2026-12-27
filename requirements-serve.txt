@@ -1,0 +1,9 @@
+# Only what the web app needs (used by the Dockerfile)
+torch==2.2.2
+torchvision==0.17.2
+timm
+numpy<2
+opencv-python-headless
+fastapi
+uvicorn
+python-multipart

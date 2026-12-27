@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/raw/train_images/
+data/raw/*.csv
+data/*.npz
+.venv/
+venv/
+.pytest_cache/

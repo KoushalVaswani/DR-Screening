@@ -1,0 +1,16 @@
+# Full environment (training + evaluation + web app)
+torch==2.2.2
+torchvision==0.17.2
+timm
+albumentations
+numpy<2
+pandas
+scikit-learn
+matplotlib
+pillow
+opencv-python
+fastapi
+uvicorn
+python-multipart
+httpx
+pytest

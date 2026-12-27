@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081923">
+
+<title>RetinaAI | AI-Powered DR Screening</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --bg: #f5f9fa;
+    --surface: #ffffff;
+    --surface2: #edf5f5;
+    --text: #152d3b;
+    --muted: #728591;
+    --border: #e2ebed;
+
+    --primary: #087f80;
+    --primary-dark: #066466;
+    --primary-light: #e5f5f3;
+
+    --navy: #102b3a;
+
+    --shadow: 0 12px 40px rgba(20,55,65,.06);
+
+    --g0: #269b70;
+    --g1: #84a936;
+    --g2: #d99a24;
+    --g3: #d76c36;
+    --g4: #bd3d49;
+
+    --radius: 20px;
+}
+
+@media(prefers-color-scheme:dark) {
+    :root {
+        --bg: #0b151d;
+        --surface: #14232e;
+        --surface2: #192b37;
+        --text: #e8f0f4;
+        --muted: #9aabb8;
+        --border: #293d49;
+        --primary: #4ac1b6;
+        --primary-dark: #36a69d;
+        --primary-light: #193a3c;
+        --navy: #102b3a;
+        --shadow: 0 12px 40px rgba(0,0,0,.15);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+button,input {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1160px;
+    padding: 0 24px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+    padding: 0 max(24px, calc((100vw - 1160px)/2));
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Manrope,sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: white;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 29px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-cta {
+    background: var(--primary);
+    color: white !important;
+    padding: 10px 17px;
+    border-radius: 9px;
+}
+
+.nav-cta:hover {
+    background: var(--primary-dark);
+}
+
+/* HERO */
+
+.hero {
+    padding: 80px 0 75px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: Manrope,sans-serif;
+    font-size: clamp(37px,5vw,58px);
+    line-height: 1.15;
+    letter-spacing: -2.5px;
+    margin: 22px 0 17px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 520px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 13px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 6px 18px rgba(8,127,128,.2);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* HERO ILLUSTRATION */
+
+.hero-visual {
+    min-height: 380px;
+    background: linear-gradient(145deg,#102d3c,#0b5557);
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 25px 60px rgba(8,80,83,.17);
+}
+
+.hero-visual::before,
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.hero-visual::before {
+    width: 380px;
+    height: 380px;
+}
+
+.hero-visual::after {
+    width: 300px;
+    height: 300px;
+}
+
+.eye-art {
+    width: 75%;
+    max-width: 330px;
+    position: relative;
+    z-index: 2;
+    animation: float 5s ease-in-out infinite;
+}
+
+.visual-tag {
+    position: absolute;
+    z-index: 3;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    padding: 11px 15px;
+    border-radius: 11px;
+    font-size: 11px;
+}
+
+.tag-one {
+    top: 40px;
+    left: 25px;
+}
+
+.tag-two {
+    bottom: 40px;
+    right: 25px;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+/* SECTION COMMON */
+
+.section {
+    padding: 65px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading span {
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.section-heading h2 {
+    font-family: Manrope,sans-serif;
+    font-size: clamp(26px,4vw,35px);
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* CARDS */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 27px;
+    box-shadow: var(--shadow);
+}
+
+.card-title {
+    font-family: Manrope,sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.card-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.step-heading {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.step-number {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* UPLOAD */
+
+#demo {
+    display: none;
+}
+
+.demo-warning {
+    background: #fff5df;
+    color: #865600;
+    border: 1px solid #f2d9a4;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: 17px;
+    padding: 43px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--surface2);
+    transition: .25s;
+}
+
+.drop-zone:hover,
+.drop-zone.over {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.upload-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: var(--primary-light);
+    color: var(--primary);
+    margin: 0 auto 17px;
+    font-size: 27px;
+}
+
+.drop-zone strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.drop-zone span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.browse-text {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+#file {
+    display: none;
+}
+
+.samples {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 19px;
+}
+
+.samples small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.action-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+#preview {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 11px;
+    display: none;
+}
+
+.primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.primary:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#status {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#error {
+    display: none;
+    background: #ffebeb;
+    color: #a12828;
+    padding: 13px;
+    margin-top: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* RESULTS */
+
+#result {
+    display: none;
+}
+
+.result-top {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 18px;
+}
+
+.result-badge {
+    padding: 24px;
+    border-radius: 16px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 130px;
+}
+
+.grade-number {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.grade-label {
+    font-family: Manrope,sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.result-meta {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+    display: grid;
+    gap: 10px;
+    align-content: center;
+}
+
+.meta-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.meta-item span {
+    color: var(--muted);
+}
+
+.scale-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 27px;
+    font-size: 12px;
+}
+
+.scale {
+    height: 10px;
+    margin: 15px 5px;
+    border-radius: 20px;
+    position: relative;
+    background: linear-gradient(90deg,var(--g0),var(--g1),var(--g2),var(--g3),var(--g4));
+}
+
+#marker {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 4px;
+    height: 20px;
+    background: var(--text);
+    border: 2px solid var(--surface);
+    border-radius: 5px;
+    transform: translateX(-2px);
+    transition: left 1s ease;
+}
+
+.ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.advice {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.warn {
+    display: none;
+    background: #fff5df;
+    color: #865600;
+    padding: 15px;
+    border-radius: 11px;
+    margin-top: 13px;
+    font-size: 12px;
+}
+
+.warn ul {
+    padding-left: 20px;
+}
+
+/* GRADCAM */
+
+.explanation-title {
+    font-family: Manrope,sans-serif;
+    font-size: 19px;
+    margin: 32px 0 5px;
+}
+
+.explanation-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 19px;
+}
+
+.images-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 19px;
+}
+
+.image-heading {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.frame {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #101b23;
+}
+
+.frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#heat {
+    opacity: .7;
+}
+
+.ctrl {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.ctrl input {
+    flex: 1;
+    accent-color: var(--primary);
+}
+
+figcaption {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 9px;
+}
+
+.download-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.ghost:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.disclaimer {
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+    padding-top: 18px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* HOW IT WORKS */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 17px;
+}
+
+.process-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px;
+    transition: .3s;
+}
+
+.process-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+}
+
+.process-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.process-card small {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.process-card h3 {
+    font-family: Manrope,sans-serif;
+    font-size: 15px;
+    margin: 7px 0;
+}
+
+.process-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* DR GRADES */
+
+.grades-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 13px;
+}
+
+.grade-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 19px 14px;
+    text-align: center;
+    transition: .3s;
+}
+
+.grade-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.grade-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin: 0 auto 13px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.grade-card h3 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.grade-card p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.grade-card:nth-child(1) .grade-circle {background:var(--g0)}
+.grade-card:nth-child(2) .grade-circle {background:var(--g1)}
+.grade-card:nth-child(3) .grade-circle {background:var(--g2)}
+.grade-card:nth-child(4) .grade-circle {background:var(--g3)}
+.grade-card:nth-child(5) .grade-circle {background:var(--g4)}
+
+/* ABOUT */
+
+.about-box {
+    background: linear-gradient(125deg,#102d3c,#0b6665);
+    color: white;
+    padding: 43px;
+    border-radius: 23px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 35px;
+    align-items: center;
+    overflow: hidden;
+}
+
+.about-box h2 {
+    font-family: Manrope,sans-serif;
+    font-size: 29px;
+    margin: 10px 0;
+}
+
+.about-box p {
+    color: rgba(255,255,255,.75);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.about-label {
+    color: #73e2d4;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.about-points {
+    display: grid;
+    gap: 13px;
+}
+
+.about-point {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12px;
+}
+
+.check {
+    color: #73e2d4;
+    font-size: 17px;
+}
+
+/* TECHNOLOGY */
+
+.tech-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.tech-item {
+    padding: 15px 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.tech-item:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    margin-top: 55px;
+    padding: 30px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--primary);
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {transform:rotate(360deg)}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    .hero {
+        grid-template-columns:1fr;
+        gap:35px;
+        padding-top:55px;
+    }
+
+    .hero-visual {
+        min-height:320px;
+    }
+
+    .steps-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grades-grid {
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .about-box {
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:650px) {
+
+    .navbar {
+        padding:0 16px;
+    }
+
+    .nav-links {
+        gap:13px;
+    }
+
+    .nav-links a {
+        font-size:10px;
+    }
+
+    .nav-links a:not(.nav-cta) {
+        display:none;
+    }
+
+    .container {
+        padding:0 16px;
+    }
+
+    .hero h1 {
+        letter-spacing:-1.5px;
+    }
+
+    .section {
+        padding:45px 0;
+    }
+
+    .card {
+        padding:19px;
+    }
+
+    .result-top {
+        grid-template-columns:1fr;
+    }
+
+    .images-grid {
+        grid-template-columns:1fr;
+    }
+
+    .grades-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about-box {
+        padding:25px;
+    }
+
+}
+
+@media(max-width:390px) {
+
+    .steps-grid {
+        grid-template-columns:1fr;
+    }
+
+    .ticks {
+        font-size:8px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <a href="#" class="brand">
+        <div class="brand-icon">✳</div>
+        Retina<span>AI</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="#screening">Screening</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#grades">DR Grades</a>
+        <a href="#about">About</a>
+        <a href="#screening" class="nav-cta">Start Screening →</a>
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="eyebrow">
+            ✦ AI-Powered Healthcare Screening
+        </div>
+
+        <h1>
+            A clearer vision<br>
+            for <span>early detection.</span>
+        </h1>
+
+        <p>
+            RetinaAI uses artificial intelligence to analyse retinal
+            fundus images for signs of diabetic retinopathy.
+            Explore screening predictions and visual explanations
+            through explainable AI.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="#screening" class="btn btn-primary">
+                Start Screening →
+            </a>
+
+            <a href="#how-it-works" class="btn btn-outline">
+                Discover How It Works
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- RETINAL ILLUSTRATION -->
+
+    <div class="hero-visual">
+
+        <div class="visual-tag tag-one">
+            ✦ AI Image Analysis
+        </div>
+
+        <svg class="eye-art"
+             viewBox="0 0 400 300"
+             fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <path d="M35 150 Q200 -10 365 150 Q200 310 35 150Z"
+                  fill="#d8eeee"
+                  stroke="#79d8d0"
+                  stroke-width="4"/>
+
+            <circle cx="200" cy="150" r="94" fill="#c94f42"/>
+
+            <circle cx="200" cy="150" r="79"
+                    fill="#dc7862"/>
+
+            <circle cx="200" cy="150" r="60"
+                    fill="#e99a75"/>
+
+            <circle cx="200" cy="150" r="25"
+                    fill="#f4c6a3"/>
+
+            <circle cx="200" cy="150" r="13"
+                    fill="#b9e4df"/>
+
+            <path d="M200 150 Q150 90 130 75"
+                  stroke="#fff0d7" stroke-width="5"
+                  stroke-linecap="round"/>
+
+            <path d="M200 150 Q260 100 280 75"
+                  stroke="#fff0d7" stroke-width="5"
+                  stroke-linecap="round"/>
+
+            <path d="M200 150 Q125 165 95 190"
+                  stroke="#fff0d7" stroke-width="5"
+                  stroke-linecap="round"/>
+
+            <path d="M200 150 Q260 180 300 205"
+                  stroke="#fff0d7" stroke-width="5"
+                  stroke-linecap="round"/>
+
+            <path d="M200 150 Q175 210 165 230"
+                  stroke="#fff0d7" stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <circle cx="130" cy="75" r="5" fill="#fff0d7"/>
+            <circle cx="280" cy="75" r="5" fill="#fff0d7"/>
+            <circle cx="95" cy="190" r="5" fill="#fff0d7"/>
+            <circle cx="300" cy="205" r="5" fill="#fff0d7"/>
+
+            <circle cx="115" cy="120" r="7" fill="#f4d3ad"/>
+            <circle cx="278" cy="143" r="6" fill="#f4d3ad"/>
+            <circle cx="163" cy="213" r="5" fill="#f4d3ad"/>
+
+        </svg>
+
+        <div class="visual-tag tag-two">
+            Explainable AI · Grad-CAM
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DEMO WARNING -->
+
+<div id="demo" class="demo-warning">
+    <strong>Demo Model:</strong>
+    The currently loaded weights are not trained yet.
+    Predictions are not meaningful until a trained model is loaded.
+    Please refer to the README for setup instructions.
+</div>
+
+
+<!-- SCREENING -->
+
+<section id="screening" class="section reveal">
+
+    <div class="section-heading">
+        <span>Get Started</span>
+        <h2>Retinal Image Screening</h2>
+        <p>
+            Upload a retinal fundus photograph to begin the AI-powered
+            screening process.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <div class="step-heading">
+            <div class="step-number">01</div>
+            <div>
+                <div class="card-title">Upload Retinal Image</div>
+                <div class="card-subtitle">
+                    Select a JPG or PNG fundus photograph.
+                </div>
+            </div>
+        </div>
+
+        <div id="drop" class="drop-zone"
+             tabindex="0"
+             role="button"
+             aria-label="Choose or drop a fundus image">
+
+            <div class="upload-icon">↑</div>
+
+            <strong>Drop your image here</strong>
+
+            <span>
+                or <span class="browse-text">browse files</span>
+                from your device
+            </span>
+
+            <br><br>
+
+            <span>JPG or PNG · Maximum 15 MB</span>
+
+        </div>
+
+        <input id="file" type="file"
+               accept="image/jpeg,image/png">
+
+        <div class="samples">
+
+            <small>Try sample images:</small>
+
+            <button class="chip" data-s="grade0">Grade 0</button>
+            <button class="chip" data-s="grade1">Grade 1</button>
+            <button class="chip" data-s="grade2">Grade 2</button>
+            <button class="chip" data-s="grade3">Grade 3</button>
+            <button class="chip" data-s="grade4">Grade 4</button>
+
+        </div>
+
+        <div class="action-row">
+
+            <img id="preview" alt="Selected fundus image">
+
+            <button id="go" class="primary" disabled>
+                Analyse Image →
+            </button>
+
+            <span id="status" aria-live="polite"></span>
+
+        </div>
+
+        <div id="error" role="alert"></div>
+
+    </div>
+
+
+    <!-- RESULTS -->
+
+    <div id="result" class="card" aria-live="polite">
+
+        <div class="step-heading">
+
+            <div class="step-number">02</div>
+
+            <div>
+                <div class="card-title">Screening Results</div>
+                <div class="card-subtitle">
+                    Model-generated prediction and severity assessment.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="result-top">
+
+            <div class="result-badge" id="badge">
+                <span class="grade-number" id="gnum"></span>
+                <span class="grade-label" id="glabel"></span>
+            </div>
+
+            <div class="result-meta">
+
+                <div class="meta-item">
+                    <span>Severity Score</span>
+                    <b id="score"></b>
+                </div>
+
+                <div class="meta-item">
+                    <span>Referral Status</span>
+                    <b id="refer"></b>
+                </div>
+
+                <div class="meta-item">
+                    <span>Processing Time</span>
+                    <b id="ms"></b>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="scale-heading">
+            <strong>Severity Assessment</strong>
+            <span>Scale: 0–4</span>
+        </div>
+
+        <div class="scale">
+            <i id="marker"></i>
+        </div>
+
+        <div class="ticks">
+            <span>0 · No DR</span>
+            <span>1 · Mild</span>
+            <span>2 · Moderate</span>
+            <span>3 · Severe</span>
+            <span>4 · Proliferative</span>
+        </div>
+
+        <div class="advice" id="advice"></div>
+
+        <div class="warn" id="warn"></div>
+
+        <h3 class="explanation-title">
+            Understanding the Prediction
+        </h3>
+
+        <p class="explanation-subtitle">
+            Visual interpretation using Gradient-weighted Class
+            Activation Mapping (Grad-CAM).
+        </p>
+
+        <div class="images-grid">
+
+            <figure>
+
+                <div class="image-heading">
+                    Grad-CAM Visualization
+                </div>
+
+                <div class="frame">
+                    <img id="imgFundus" alt="Original fundus image">
+                    <img id="heat" alt="Grad-CAM heatmap">
+                </div>
+
+                <div class="ctrl">
+                    <label for="op">Heatmap intensity</label>
+
+                    <input id="op" type="range"
+                           min="0" max="100" value="70">
+
+                    <span id="opv">70%</span>
+                </div>
+
+                <figcaption>
+                    Highlighted regions show areas that influenced
+                    the model prediction. They are not definitive
+                    clinical lesion maps.
+                </figcaption>
+
+            </figure>
+
+            <figure>
+
+                <div class="image-heading">
+                    Enhanced Model Input
+                </div>
+
+                <div class="frame">
+                    <img id="imgEnh" alt="Enhanced fundus image">
+                </div>
+
+                <figcaption>
+                    Preprocessed image supplied to the prediction model.
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <div class="download-row">
+
+            <button class="ghost" id="dlImg">
+                ↓ Download Grad-CAM
+            </button>
+
+            <button class="ghost" id="dlJson">
+                ↓ Export Result JSON
+            </button>
+
+        </div>
+
+        <p class="disclaimer" id="disc"></p>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section id="how-it-works" class="section reveal">
+
+    <div class="section-heading">
+
+        <span>Simple Process</span>
+
+        <h2>How RetinaAI Works</h2>
+
+        <p>
+            A streamlined workflow that transforms retinal images
+            into AI-assisted screening insights.
+        </p>
+
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="process-card">
+
+            <div class="process-icon">↑</div>
+
+            <small>STEP 01</small>
+
+            <h3>Image Upload</h3>
+
+            <p>
+                Upload a retinal fundus photograph through
+                the screening interface.
+            </p>
+
+        </div>
+
+        <div class="process-card">
+
+            <div class="process-icon">◈</div>
+
+            <small>STEP 02</small>
+
+            <h3>Image Processing</h3>
+
+            <p>
+                The image is prepared and enhanced before
+                being supplied to the AI model.
+            </p>
+
+        </div>
+
+        <div class="process-card">
+
+            <div class="process-icon">✳</div>
+
+            <small>STEP 03</small>
+
+            <h3>AI Analysis</h3>
+
+            <p>
+                The deep learning model analyses the retinal
+                image and predicts a DR severity grade.
+            </p>
+
+        </div>
+
+        <div class="process-card">
+
+            <div class="process-icon">◎</div>
+
+            <small>STEP 04</small>
+
+            <h3>Visual Explanation</h3>
+
+            <p>
+                Grad-CAM generates a visual explanation
+                highlighting image regions influencing the prediction.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DR GRADES -->
+
+<section id="grades" class="section reveal">
+
+    <div class="section-heading">
+
+        <span>Medical Overview</span>
+
+        <h2>Understanding DR Grades</h2>
+
+        <p>
+            Diabetic retinopathy is commonly classified into
+            five severity levels.
+        </p>
+
+    </div>
+
+    <div class="grades-grid">
+
+        <div class="grade-card">
+
+            <div class="grade-circle">0</div>
+
+            <h3>No DR</h3>
+
+            <p>
+                No visible signs of diabetic retinopathy.
+            </p>
+
+        </div>
+
+        <div class="grade-card">
+
+            <div class="grade-circle">1</div>
+
+            <h3>Mild</h3>
+
+            <p>
+                Mild non-proliferative changes.
+            </p>
+
+        </div>
+
+        <div class="grade-card">
+
+            <div class="grade-circle">2</div>
+
+            <h3>Moderate</h3>
+
+            <p>
+                More extensive retinal abnormalities.
+            </p>
+
+        </div>
+
+        <div class="grade-card">
+
+            <div class="grade-circle">3</div>
+
+            <h3>Severe</h3>
+
+            <p>
+                Severe non-proliferative retinal changes.
+            </p>
+
+        </div>
+
+        <div class="grade-card">
+
+            <div class="grade-circle">4</div>
+
+            <h3>Proliferative</h3>
+
+            <p>
+                Advanced stage with abnormal new blood vessel growth.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about" class="section reveal">
+
+    <div class="about-box">
+
+        <div>
+
+            <div class="about-label">
+                About RetinaAI
+            </div>
+
+            <h2>
+                Making retinal screening more accessible.
+            </h2>
+
+            <p>
+                RetinaAI is an explainable AI-based diabetic
+                retinopathy screening platform designed to
+                analyse retinal fundus images and provide
+                model-generated severity assessments.
+
+                <br><br>
+
+                By combining deep learning with Grad-CAM
+                visual explanations, the platform aims to make
+                AI screening outputs easier to understand.
+
+                <br><br>
+
+                The project explores how AI-assisted screening
+                could support healthcare accessibility,
+                particularly in underserved and rural communities.
+            </p>
+
+        </div>
+
+        <div class="about-points">
+
+            <div class="about-point">
+                <span class="check">✓</span>
+                AI-powered retinal image analysis
+            </div>
+
+            <div class="about-point">
+                <span class="check">✓</span>
+                Five-level DR severity classification
+            </div>
+
+            <div class="about-point">
+                <span class="check">✓</span>
+                Explainable predictions using Grad-CAM
+            </div>
+
+            <div class="about-point">
+                <span class="check">✓</span>
+                Designed with screening accessibility in mind
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGY -->
+
+<section class="section reveal">
+
+    <div class="section-heading">
+
+        <span>Under The Hood</span>
+
+        <h2>Technology Behind RetinaAI</h2>
+
+        <p>
+            A combination of machine learning, backend engineering
+            and modern frontend technologies.
+        </p>
+
+    </div>
+
+    <div class="tech-grid">
+
+        <div class="tech-item">Python</div>
+        <div class="tech-item">PyTorch</div>
+        <div class="tech-item">FastAPI</div>
+        <div class="tech-item">Grad-CAM</div>
+        <div class="tech-item">HTML5</div>
+        <div class="tech-item">CSS3</div>
+        <div class="tech-item">JavaScript</div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <strong>RetinaAI</strong>
+
+        <p>
+            Explainable AI for Diabetic Retinopathy Screening
+        </p>
+
+        <p>
+            SIH26038 · Smart India Hackathon
+        </p>
+
+        <br>
+
+        <p>
+            RetinaAI is an experimental screening-support platform.
+            It does not provide a medical diagnosis or replace
+            professional eye examinations.
+        </p>
+
+        <p>© 2026 RetinaAI. All rights reserved.</p>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+(function(){
+
+    const $ = id => document.getElementById(id);
+
+    const colors = [
+        "--g0",
+        "--g1",
+        "--g2",
+        "--g3",
+        "--g4"
+    ];
+
+    let current = null;
+    let lastResult = null;
+    let previewURL = null;
+
+    const MAX_SIZE = 15 * 1024 * 1024;
+
+
+    /* SCROLL ANIMATIONS */
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {threshold: .12});
+
+    document.querySelectorAll(".reveal").forEach(el => {
+        observer.observe(el);
+    });
+
+
+    /* FILE SELECTION */
+
+    function setFile(file){
+
+        if(!file) return;
+
+        if(!["image/jpeg","image/png"].includes(file.type)){
+            showError("Please select a JPG or PNG image.");
+            return;
+        }
+
+        if(file.size > MAX_SIZE){
+            showError("Image size must not exceed 15 MB.");
+            return;
+        }
+
+        current = file;
+
+        if(previewURL){
+            URL.revokeObjectURL(previewURL);
+        }
+
+        previewURL = URL.createObjectURL(file);
+
+        $("preview").src = previewURL;
+        $("preview").style.display = "block";
+
+        $("go").disabled = false;
+
+        $("error").style.display = "none";
+
+        $("status").textContent = file.name || "Sample image";
+
+        $("result").style.display = "none";
+
+    }
+
+
+    /* ERRORS */
+
+    function showError(msg){
+
+        const e = $("error");
+
+        e.textContent = msg;
+
+        e.style.display = "block";
+
+    }
+
+
+    /* UPLOAD EVENTS */
+
+    $("drop").addEventListener("click",()=>{
+        $("file").click();
+    });
+
+    $("drop").addEventListener("keydown",e=>{
+
+        if(e.key==="Enter" || e.key===" "){
+            e.preventDefault();
+            $("file").click();
+        }
+
+    });
+
+    $("file").addEventListener("change",e=>{
+        setFile(e.target.files[0]);
+    });
+
+
+    ["dragenter","dragover"].forEach(ev=>{
+
+        $("drop").addEventListener(ev,e=>{
+
+            e.preventDefault();
+
+            $("drop").classList.add("over");
+
+        });
+
+    });
+
+
+    ["dragleave","drop"].forEach(ev=>{
+
+        $("drop").addEventListener(ev,e=>{
+
+            e.preventDefault();
+
+            $("drop").classList.remove("over");
+
+        });
+
+    });
+
+
+    $("drop").addEventListener("drop",e=>{
+        setFile(e.dataTransfer.files[0]);
+    });
+
+
+    /* SAMPLE IMAGES */
+
+    document.querySelectorAll(".chip").forEach(b=>{
+
+        b.addEventListener("click",async()=>{
+
+            try{
+
+                const r = await fetch(
+                    "/samples/"+b.dataset.s+".jpg"
+                );
+
+                if(!r.ok){
+                    throw new Error("Sample image unavailable.");
+                }
+
+                const blob = await r.blob();
+
+                setFile(new File(
+                    [blob],
+                    b.dataset.s+".jpg",
+                    {type:"image/jpeg"}
+                ));
+
+            }
+            catch(err){
+
+                showError(err.message);
+
+            }
+
+        });
+
+    });
+
+
+    /* MODEL STATUS */
+
+    fetch("/api/info")
+        .then(r=>{
+
+            if(!r.ok) throw new Error();
+
+            return r.json();
+
+        })
+        .then(i=>{
+
+            if(i && i.model_trained===false){
+                $("demo").style.display="block";
+            }
+
+        })
+        .catch(()=>{});
+
+
+    /* HEATMAP CONTROL */
+
+    $("op").addEventListener("input",e=>{
+
+        $("heat").style.opacity=e.target.value/100;
+
+        $("opv").textContent=e.target.value+"%";
+
+    });
+
+
+    /* PREDICTION */
+
+    $("go").addEventListener("click",async()=>{
+
+        if(!current) return;
+
+        $("go").disabled=true;
+
+        $("error").style.display="none";
+
+        $("go").innerHTML=
+            '<span class="spinner"></span> Analysing...';
+
+        $("status").textContent="Processing image";
+
+        const fd=new FormData();
+
+        fd.append("file",current);
+
+        try{
+
+            const r=await fetch("/predict",{
+                method:"POST",
+                body:fd
+            });
+
+            let data=null;
+
+            try{
+                data=await r.json();
+            }
+            catch(_){}
+
+            if(!r.ok){
+
+                throw new Error(
+                    (data && data.detail) ||
+                    "Request failed ("+r.status+")"
+                );
+
+            }
+
+            render(data);
+
+            $("status").textContent="Analysis completed";
+
+        }
+        catch(err){
+
+            $("status").textContent="";
+
+            showError(
+                err.message ||
+                "Something went wrong. Please try again."
+            );
+
+        }
+        finally{
+
+            $("go").disabled=false;
+
+            $("go").innerHTML="Analyse Image →";
+
+        }
+
+    });
+
+
+    /* RENDER RESULTS */
+
+    function render(d){
+
+        if(
+            !Number.isInteger(d.grade) ||
+            d.grade<0 ||
+            d.grade>4 ||
+            !Number.isFinite(d.score) ||
+            !d.images ||
+            !d.images.fundus ||
+            !d.images.heatmap ||
+            !d.images.enhanced ||
+            !d.images.overlay ||
+            !Array.isArray(d.warnings)
+        ){
+
+            throw new Error("Invalid response received from server.");
+
+        }
+
+        lastResult=d;
+
+        const col=getComputedStyle(
+            document.documentElement
+        ).getPropertyValue(colors[d.grade]).trim();
+
+        $("badge").style.background=col;
+
+        $("gnum").textContent="GRADE "+d.grade;
+
+        $("glabel").textContent=
+            d.label+(d.borderline?" (Borderline)":"");
+
+        $("score").textContent=d.score.toFixed(2);
+
+        $("refer").textContent=
+            d.refer?"Recommended":"Not required now";
+
+        $("ms").textContent=d.inference_ms+" ms";
+
+        $("marker").style.left=
+            Math.min(100,Math.max(0,d.score/4*100))+"%";
+
+        $("advice").textContent=d.advice;
+
+
+        /* WARNINGS */
+
+        const w=$("warn");
+
+        const notes=d.warnings.slice();
+
+        if(d.borderline){
+
+            notes.push(
+                "The score is close to a grade boundary. " +
+                "Consider professional review."
+            );
+
+        }
+
+        w.replaceChildren();
+
+        if(notes.length){
+
+            const title=document.createElement("strong");
+
+            title.textContent="Important Notes";
+
+            const ul=document.createElement("ul");
+
+            notes.forEach(n=>{
+
+                const li=document.createElement("li");
+
+                li.textContent=n;
+
+                ul.appendChild(li);
+
+            });
+
+            w.append(title,ul);
+
+            w.style.display="block";
+
+        }
+        else{
+
+            w.style.display="none";
+
+        }
+
+
+        /* IMAGES */
+
+        $("imgFundus").src=d.images.fundus;
+
+        $("heat").src=d.images.heatmap;
+
+        $("imgEnh").src=d.images.enhanced;
+
+        $("heat").style.opacity=$("op").value/100;
+
+        $("disc").textContent=d.disclaimer;
+
+
+        /* DISPLAY */
+
+        $("result").style.display="block";
+
+        $("result").scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    }
+
+
+    /* DOWNLOAD */
+
+    function download(href,name){
+
+        const a=document.createElement("a");
+
+        a.href=href;
+
+        a.download=name;
+
+        document.body.appendChild(a);
+
+        a.click();
+
+        a.remove();
+
+    }
+
+
+    $("dlImg").addEventListener("click",()=>{
+
+        if(lastResult){
+
+            download(
+                lastResult.images.overlay,
+                "gradcam_overlay.jpg"
+            );
+
+        }
+
+    });
+
+
+    $("dlJson").addEventListener("click",()=>{
+
+        if(!lastResult) return;
+
+        const slim=Object.assign({},lastResult);
+
+        delete slim.images;
+
+        const url=URL.createObjectURL(
+            new Blob(
+                [JSON.stringify(slim,null,2)],
+                {type:"application/json"}
+            )
+        );
+
+        download(url,"dr_result.json");
+
+        setTimeout(()=>{
+            URL.revokeObjectURL(url);
+        },2000);
+
+    });
+
+})();
+
+</script>
+
+</body>
+</html>
