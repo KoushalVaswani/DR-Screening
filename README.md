@@ -11,7 +11,6 @@ Metric: quadratic weighted kappa (QWK) + per-class recall. Data: APTOS 2019.
 
 **Live demo:** <https://dr-screening-d8h7.onrender.com/> (free tier, first load can take 30-60 s)
 
-**GitHub:** <https://github.com/KoushalVaswani/DR-Screening>
 
 > **Screening aid only, not a diagnosis.** See the limitations at the end.
 
